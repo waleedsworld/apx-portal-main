@@ -97,13 +97,45 @@ React Hook Form + Zod · Lucide icons · react-signature-canvas.
 ```
 src/
   components/     # design-system UI + per-portal widgets
-  context/        # AuthContext (role + session), ThemeContext (light/dark)
+  context/        # AuthContext (role + session), ThemeContext, ABTestContext
   data/           # mock data — users, jobs, ledger, customer portal
+  hooks/          # useExperiment (A/B variant + tracking)
   layouts/        # CustomerPortalLayout
   pages/          # admin/ contractor/ fm/ investor/ customer/  + Login
-  lib/            # cn() and formatting helpers
+  lib/            # cn(), formatting helpers, abTesting primitives
   types/          # shared TS types
 ```
+
+## A/B testing
+
+A tiny, dependency-free experimentation harness lives in `src/lib/abTesting.ts`
+and is wired app-wide through `ABTestProvider` (see `src/main.tsx`). Assignment is
+deterministic — a given unit is always bucketed into the same variant for an
+experiment (stable across sessions via `localStorage`), and exposures/conversions
+flow through a pluggable event sink (dev-only console logging by default).
+
+Drop it into any component with the `useExperiment` hook:
+
+```tsx
+import { useExperiment } from '@/hooks/useExperiment';
+
+function BookCta() {
+    const { isVariant, convert } = useExperiment({
+        key: 'book_cta_copy',
+        variants: ['control', 'urgent'] as const,
+    });
+    return (
+        <Button onClick={() => convert()}>
+            {isVariant('urgent') ? 'Book today — slots filling' : 'Book a visit'}
+        </Button>
+    );
+}
+```
+
+The hook auto-emits a single exposure event on mount; call `convert()` to record a
+conversion. Point a real analytics pipeline at it by passing a `sink` to
+`ABTestProvider`. Weighted splits (`weights`) and a signed-in `unitId` override are
+supported.
 
 ## Mobile
 
