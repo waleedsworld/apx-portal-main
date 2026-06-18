@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Disallow: /admin/
+Disallow: /contractor/
+Disallow: /fm/
+Disallow: /investor/
+Disallow: /customer/
+Disallow: /quote/
+Disallow: /materials/
+Disallow: /issue/
+Disallow: /track/
+
+Sitemap: https://apx-portal.vercel.app/sitemap.xml
