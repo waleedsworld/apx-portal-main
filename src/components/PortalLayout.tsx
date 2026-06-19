@@ -66,6 +66,8 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                             <button
                                 key={index}
                                 onClick={() => handleNavigate(item.path)}
+                                aria-label={item.label}
+                                aria-current={activePath === item.path ? 'page' : undefined}
                                 className={cn(
                                     'w-10 h-10 rounded-xl flex items-center justify-center smooth-transition relative group overflow-hidden',
                                     activePath === item.path
@@ -91,6 +93,8 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                         {/* Settings Toggle */}
                         <button
                             onClick={() => setShowSettings(!showSettings)}
+                            aria-label="Settings"
+                            aria-expanded={showSettings}
                             className={cn(
                                 "w-10 h-10 rounded-xl flex items-center justify-center smooth-transition relative group",
                                 showSettings ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/10 hover:scale-110"
@@ -103,6 +107,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                         {/* Theme Toggle */}
                         <button
                             onClick={toggleTheme}
+                            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
                             className="w-10 h-10 rounded-xl flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 hover:scale-110 smooth-transition relative group"
                             title={theme === 'light' ? 'Dark Mode' : 'Light Mode'}
                         >
@@ -128,6 +133,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                         {/* Logout */}
                         <button
                             onClick={handleLogout}
+                            aria-label="Log out"
                             className="w-10 h-10 rounded-xl flex items-center justify-center text-white/70 hover:text-red-300 hover:bg-red-500/20 hover:scale-110 smooth-transition relative group"
                             title="Logout"
                         >
@@ -159,6 +165,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                                 </div>
                                 <input
                                     type="text"
+                                    aria-label="Search jobs, reports, or settings"
                                     className="block w-full pl-10 pr-3 py-2 border border-gray-200 dark:border-gray-700 rounded-xl leading-5 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:bg-white dark:focus:bg-gray-900 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 sm:text-sm smooth-transition"
                                     placeholder="Search for jobs, reports, or settings..."
                                 />
@@ -186,6 +193,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
 
                             <button
                                 onClick={toggleTheme}
+                                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
                                 className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 smooth-transition group"
                             >
                                 {theme === 'light' ? (
@@ -207,11 +215,11 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                 {/* Settings Modal/Panel */}
                 {showSettings && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in" onClick={() => setShowSettings(false)}>
-                        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md p-6 m-4 border border-white/20 animate-scale-in" onClick={e => e.stopPropagation()}>
+                        <div role="dialog" aria-modal="true" aria-labelledby="profile-settings-title" className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md p-6 m-4 border border-gray-200 dark:border-white/20 animate-scale-in" onClick={e => e.stopPropagation()}>
                             <div className="flex items-center justify-between mb-6">
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-white">Profile Settings</h2>
-                                <button onClick={() => setShowSettings(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full smooth-transition">
-                                    <X className="w-5 h-5 text-gray-500" />
+                                <h2 id="profile-settings-title" className="text-xl font-bold text-gray-900 dark:text-white">Profile Settings</h2>
+                                <button onClick={() => setShowSettings(false)} aria-label="Close settings" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full smooth-transition">
+                                    <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                                 </button>
                             </div>
 
@@ -228,6 +236,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                                     </div>
                                     <button
                                         onClick={triggerFileUpload}
+                                        aria-label="Upload profile picture"
                                         className="absolute bottom-0 right-0 p-2 rounded-full bg-purple-600 text-white shadow-lg hover:bg-purple-700 hover:scale-110 smooth-transition"
                                     >
                                         <Upload className="w-4 h-4" />
@@ -294,12 +303,14 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
             </div>
 
             {/* Mobile Bottom Navigation - Island Style */}
-            <nav className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-gradient-to-r from-purple-700 via-purple-800 to-violet-900 dark:from-purple-800 dark:via-purple-900 dark:to-violet-950 rounded-2xl shadow-xl shadow-purple-900/40 border border-white/10 backdrop-blur-xl px-2 py-2 smooth-transition animate-slide-up">
+            <nav aria-label="Primary" className="md:hidden fixed bottom-6 left-4 right-4 z-50 bg-gradient-to-r from-purple-700 via-purple-800 to-violet-900 dark:from-purple-800 dark:via-purple-900 dark:to-violet-950 rounded-2xl shadow-xl shadow-purple-900/40 border border-white/10 backdrop-blur-xl px-2 py-2 smooth-transition animate-slide-up">
                 <div className="flex items-center justify-around">
                     {navItems?.slice(0, 4).map((item, index) => (
                         <button
                             key={index}
                             onClick={() => handleNavigate(item.path)}
+                            aria-label={item.label}
+                            aria-current={activePath === item.path ? 'page' : undefined}
                             className={cn(
                                 'flex flex-col items-center justify-center p-2 rounded-xl smooth-transition relative w-16',
                                 activePath === item.path
@@ -324,6 +335,7 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                     ))}
                     <button
                         onClick={() => setShowSettings(true)}
+                        aria-label="Settings"
                         className="flex flex-col items-center justify-center p-2 rounded-xl smooth-transition text-white/70 w-16"
                     >
                         <Settings className="w-6 h-6" />
