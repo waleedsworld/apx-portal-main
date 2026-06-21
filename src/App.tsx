@@ -1,55 +1,70 @@
+import { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Pages - will be created next
-import Login from './pages/Login';
+// Route-level code splitting: each portal page loads on demand so the initial
+// bundle stays small and a given role only downloads the screens it visits.
+const Login = lazy(() => import('./pages/Login'));
 
 // Contractor Portal
-import ContractorDashboard from './pages/contractor/ContractorDashboard';
-import ComplianceHub from './pages/contractor/ComplianceHub';
-import JobBoard from './pages/contractor/JobBoard';
-import ActiveJobView from './pages/contractor/ActiveJobView';
-import Wallet from './pages/contractor/Wallet';
+const ContractorDashboard = lazy(() => import('./pages/contractor/ContractorDashboard'));
+const ComplianceHub = lazy(() => import('./pages/contractor/ComplianceHub'));
+const JobBoard = lazy(() => import('./pages/contractor/JobBoard'));
+const ActiveJobView = lazy(() => import('./pages/contractor/ActiveJobView'));
+const Wallet = lazy(() => import('./pages/contractor/Wallet'));
 
 // Field Manager Portal
-import FMDashboard from './pages/fm/FMDashboard';
-import FMJobVisit from './pages/fm/FMJobVisit';
-import ChangeOrderForm from './pages/fm/ChangeOrderForm';
+const FMDashboard = lazy(() => import('./pages/fm/FMDashboard'));
+const FMJobVisit = lazy(() => import('./pages/fm/FMJobVisit'));
+const ChangeOrderForm = lazy(() => import('./pages/fm/ChangeOrderForm'));
 
 // Admin Portal
-import AdminDashboard from './pages/admin/AdminDashboard';
-import LegalCompliance from './pages/admin/LegalCompliance';
-import DisputeList from './pages/admin/DisputeList';
-import DisputeDetail from './pages/admin/DisputeDetail';
-import Ledger from './pages/admin/Ledger';
-import PayoutApproval from './pages/admin/PayoutApproval';
-import InvestorAccounting from './pages/admin/InvestorAccounting';
-import AdminJobList from './pages/admin/AdminJobList';
-import AdminMeetings from './pages/admin/AdminMeetings';
-import AdminLeads from './pages/admin/AdminLeads';
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const LegalCompliance = lazy(() => import('./pages/admin/LegalCompliance'));
+const DisputeList = lazy(() => import('./pages/admin/DisputeList'));
+const DisputeDetail = lazy(() => import('./pages/admin/DisputeDetail'));
+const Ledger = lazy(() => import('./pages/admin/Ledger'));
+const PayoutApproval = lazy(() => import('./pages/admin/PayoutApproval'));
+const InvestorAccounting = lazy(() => import('./pages/admin/InvestorAccounting'));
+const AdminJobList = lazy(() => import('./pages/admin/AdminJobList'));
+const AdminMeetings = lazy(() => import('./pages/admin/AdminMeetings'));
+const AdminLeads = lazy(() => import('./pages/admin/AdminLeads'));
 
 // Investor Portal
-import InvestorDashboard from './pages/investor/InvestorDashboard';
-import InvestorReports from './pages/investor/InvestorReports';
-import PropertyDetailView from './pages/investor/PropertyDetailView';
+const InvestorDashboard = lazy(() => import('./pages/investor/InvestorDashboard'));
+const InvestorReports = lazy(() => import('./pages/investor/InvestorReports'));
+const PropertyDetailView = lazy(() => import('./pages/investor/PropertyDetailView'));
 
 // Customer Portal (Magic Links)
-import QuoteApproval from './pages/customer/QuoteApproval';
-import ReportIssue from './pages/customer/ReportIssue';
-import MaterialPurchaseStatus from './pages/customer/MaterialPurchaseStatus';
-import MaterialDeliveryConfirmation from './pages/customer/MaterialDeliveryConfirmation';
-import CustomerTracker from './pages/customer/CustomerTracker';
-import CustomerDashboard from './pages/customer/CustomerDashboard';
-import CustomerCredentials from './pages/customer/CustomerCredentials';
-import CustomerJobView from './pages/customer/CustomerJobView';
-import CustomerPortalLayout from './layouts/CustomerPortalLayout';
+const QuoteApproval = lazy(() => import('./pages/customer/QuoteApproval'));
+const ReportIssue = lazy(() => import('./pages/customer/ReportIssue'));
+const MaterialPurchaseStatus = lazy(() => import('./pages/customer/MaterialPurchaseStatus'));
+const MaterialDeliveryConfirmation = lazy(() => import('./pages/customer/MaterialDeliveryConfirmation'));
+const CustomerTracker = lazy(() => import('./pages/customer/CustomerTracker'));
+const CustomerDashboard = lazy(() => import('./pages/customer/CustomerDashboard'));
+const CustomerCredentials = lazy(() => import('./pages/customer/CustomerCredentials'));
+const CustomerJobView = lazy(() => import('./pages/customer/CustomerJobView'));
+const CustomerPortalLayout = lazy(() => import('./layouts/CustomerPortalLayout'));
+
+function RouteFallback() {
+    return (
+        <div className="flex min-h-screen items-center justify-center">
+            <div
+                className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900"
+                role="status"
+                aria-label="Loading"
+            />
+        </div>
+    );
+}
 
 function App() {
     const { isAuthenticated, currentUser } = useAuth();
 
     return (
         <div className="min-h-screen">
+            <Suspense fallback={<RouteFallback />}>
             <Routes>
                 {/* Public Routes */}
                 <Route path="/login" element={!isAuthenticated ? <Login /> : <Navigate to="/" replace />} />
@@ -290,6 +305,7 @@ function App() {
                 />
                 <Route path="*" element={<Navigate to="/login" replace />} />
             </Routes>
+            </Suspense>
         </div >
     );
 }

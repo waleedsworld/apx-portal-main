@@ -13,4 +13,21 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  build: {
+    target: 'es2020',
+    cssCodeSplit: true,
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        // Split heavy third-party libraries into cacheable vendor chunks
+        // so a routine app change doesn't invalidate the whole bundle.
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          maps: ['leaflet', 'react-leaflet'],
+          forms: ['react-hook-form', 'zod'],
+        },
+      },
+    },
+  },
 })
