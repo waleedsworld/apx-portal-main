@@ -6,12 +6,30 @@ import Badge, { getStatusBadgeVariant } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import { jobs } from '@/data/mockData';
-import { Search, Eye, LayoutDashboard, Briefcase, ShieldCheck, AlertTriangle, FileText, DollarSign, Calendar, Users } from 'lucide-react';
+import type { Job } from '@/types';
+import { Search, Eye, ArrowUp, ArrowDown, ChevronsUpDown, LayoutDashboard, Briefcase, ShieldCheck, AlertTriangle, FileText, DollarSign, Calendar, Users } from 'lucide-react';
+
+// Columns the jobs table can be sorted by, mapped to a Job field.
+type SortKey = 'id' | 'propertyAddress' | 'customerName' | 'type' | 'status';
+type SortDirection = 'asc' | 'desc';
 
 export default function AdminJobList() {
     const location = useLocation();
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState<string>('All');
+    const [sortKey, setSortKey] = useState<SortKey>('id');
+    const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+
+    // Toggle direction when the active column is clicked again, otherwise
+    // switch to the new column starting ascending.
+    const handleSort = (key: SortKey) => {
+        if (key === sortKey) {
+            setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+        } else {
+            setSortKey(key);
+            setSortDirection('asc');
+        }
+    };
 
     // Set initial filter from navigation state if present
     useEffect(() => {
@@ -36,6 +54,32 @@ export default function AdminJobList() {
 
         return matchesSearch && matchesStatus;
     });
+
+    // Apply the active column sort. Numeric ids sort numerically; every other
+    // column is compared as a case-insensitive string so ordering matches what
+    // the user sees in the cell.
+    const sortedJobs = [...filteredJobs].sort((a, b) => {
+        let comparison = 0;
+        if (sortKey === 'id') {
+            comparison = a.id - b.id;
+        } else {
+            const aValue = String(a[sortKey as keyof Job] ?? '').toLowerCase();
+            const bValue = String(b[sortKey as keyof Job] ?? '').toLowerCase();
+            comparison = aValue.localeCompare(bValue);
+        }
+        return sortDirection === 'asc' ? comparison : -comparison;
+    });
+
+    // Sort glyph shown in each sortable header: active column shows the current
+    // direction, inactive columns show a neutral up/down affordance.
+    const SortIcon = ({ column }: { column: SortKey }) => {
+        if (sortKey !== column) {
+            return <ChevronsUpDown className="w-3.5 h-3.5 inline ml-1 text-gray-400" />;
+        }
+        return sortDirection === 'asc'
+            ? <ArrowUp className="w-3.5 h-3.5 inline ml-1" />
+            : <ArrowDown className="w-3.5 h-3.5 inline ml-1" />;
+    };
 
     const categories = ['All', 'Active', 'Open', 'InProgress', 'Complete', 'Paid', 'Cancelled'];
 
@@ -82,17 +126,17 @@ export default function AdminJobList() {
                         <table className="w-full text-sm text-left">
                             <thead className="bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800">
                                 <tr>
-                                    <th className="py-3 px-4 font-medium">Job ID</th>
-                                    <th className="py-3 px-4 font-medium">Property</th>
-                                    <th className="py-3 px-4 font-medium">Customer</th>
-                                    <th className="py-3 px-4 font-medium">Type</th>
-                                    <th className="py-3 px-4 font-medium">Status</th>
+                                    <th className="py-3 px-4 font-medium cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200" onClick={() => handleSort('id')}>Job ID<SortIcon column="id" /></th>
+                                    <th className="py-3 px-4 font-medium cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200" onClick={() => handleSort('propertyAddress')}>Property<SortIcon column="propertyAddress" /></th>
+                                    <th className="py-3 px-4 font-medium cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200" onClick={() => handleSort('customerName')}>Customer<SortIcon column="customerName" /></th>
+                                    <th className="py-3 px-4 font-medium cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200" onClick={() => handleSort('type')}>Type<SortIcon column="type" /></th>
+                                    <th className="py-3 px-4 font-medium cursor-pointer select-none hover:text-gray-700 dark:hover:text-gray-200" onClick={() => handleSort('status')}>Status<SortIcon column="status" /></th>
                                     <th className="py-3 px-4 font-medium">Assigned To</th>
                                     <th className="py-3 px-4 font-medium text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                                {filteredJobs.map(job => (
+                                {sortedJobs.map(job => (
                                     <tr key={job.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                                         <td className="py-3 px-4 font-mono text-gray-600 dark:text-gray-400">#{job.id}</td>
                                         <td className="py-3 px-4 font-medium text-gray-900 dark:text-white">{job.propertyAddress}</td>

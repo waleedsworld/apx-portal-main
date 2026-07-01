@@ -4,6 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import PortalLayout from '@/components/PortalLayout';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
+import Button from '@/components/ui/Button';
 import {
     LayoutDashboard,
     ShieldCheck,
@@ -14,10 +15,11 @@ import {
     Calendar,
     Users,
     TrendingUp,
-    TrendingDown
+    TrendingDown,
+    Download
 } from 'lucide-react';
 import { contractorPayouts, materialOrders } from '@/data/mockData';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency, formatDate, toCsv, downloadCsv } from '@/lib/utils';
 
 export default function Ledger() {
     const navigate = useNavigate();
@@ -37,6 +39,31 @@ export default function Ledger() {
     const totalPayouts = contractorPayouts.reduce((sum, p) => sum + p.amount, 0);
     const totalMaterials = materialOrders.reduce((sum, m) => sum + m.totalCost, 0);
     const netBalance = totalPayouts + totalMaterials;
+
+    // Serialize every ledger transaction (payouts + material orders) into a
+    // single CSV and hand it to the browser as a download. This lets admins
+    // pull the ledger into a spreadsheet for reconciliation without any export
+    // backend.
+    const handleExportCsv = () => {
+        const headers = ['Date', 'Type', 'Description', 'Amount', 'Status'];
+        const payoutRows = contractorPayouts.map((payout) => [
+            payout.paymentDate ? formatDate(payout.paymentDate) : 'Pending',
+            'Payout',
+            `Contractor Payment - Job #${payout.jobId}`,
+            -payout.amount,
+            payout.status,
+        ]);
+        const materialRows = materialOrders.map((order) => [
+            formatDate(order.orderDate),
+            'Materials',
+            `Material Order - Job #${order.jobId}`,
+            -order.totalCost,
+            order.status,
+        ]);
+        const csv = toCsv(headers, [...payoutRows, ...materialRows]);
+        const stamp = new Date().toISOString().slice(0, 10);
+        downloadCsv(`ledger-${stamp}.csv`, csv);
+    };
 
     return (
         <PortalLayout title="Accounting Ledger" navItems={navItems}>
@@ -76,7 +103,13 @@ export default function Ledger() {
 
                 {/* All Transactions */}
                 <Card>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">All Transactions</h2>
+                    <div className="flex items-center justify-between mb-4">
+                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">All Transactions</h2>
+                        <Button variant="outline" size="sm" onClick={handleExportCsv}>
+                            <Download className="w-4 h-4 mr-2" />
+                            Export CSV
+                        </Button>
+                    </div>
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
