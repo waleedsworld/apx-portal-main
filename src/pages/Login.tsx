@@ -77,7 +77,9 @@ export default function Login() {
                     <form onSubmit={handleLogin} className="space-y-6">
                         <Input
                             label="Email or Phone"
+                            labelClassName="text-purple-100"
                             type="email"
+                            autoComplete="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="Enter your email"
@@ -86,7 +88,9 @@ export default function Login() {
 
                         <Input
                             label="Password"
+                            labelClassName="text-purple-100"
                             type="password"
+                            autoComplete="current-password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Enter your password"
@@ -94,7 +98,7 @@ export default function Login() {
                         />
 
                         {error && (
-                            <div className="text-red-300 text-sm bg-red-500/20 border border-red-400/30 rounded-lg p-3">
+                            <div role="alert" className="text-red-200 text-sm bg-red-500/20 border border-red-400/30 rounded-lg p-3">
                                 {error}
                             </div>
                         )}

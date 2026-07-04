@@ -9,11 +9,11 @@ interface BadgeProps {
 
 export default function Badge({ children, variant = 'default', className }: BadgeProps) {
     const variants = {
-        success: 'bg-green-500/20 text-green-300 border-green-500/30',
-        warning: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',
-        danger: 'bg-red-500/20 text-red-300 border-red-500/30',
-        info: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
-        default: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+        success: 'bg-green-500/15 dark:bg-green-500/20 text-green-700 dark:text-green-300 border-green-500/30',
+        warning: 'bg-yellow-500/15 dark:bg-yellow-500/20 text-yellow-700 dark:text-yellow-300 border-yellow-500/30',
+        danger: 'bg-red-500/15 dark:bg-red-500/20 text-red-700 dark:text-red-300 border-red-500/30',
+        info: 'bg-blue-500/15 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border-blue-500/30',
+        default: 'bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border-purple-500/30',
     };
 
     return (
