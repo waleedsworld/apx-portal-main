@@ -8,8 +8,7 @@ import {
     Plus,
     ChevronRight,
     CheckCircle,
-    AlertTriangle,
-    ArrowRight
+    AlertTriangle
 } from 'lucide-react';
 import { projects } from '@/data/mockData';
 import { Project, ProjectStatus, SubtaskStatus } from '@/types';
@@ -140,7 +139,7 @@ export default function ProjectManagement() {
                         <Card>
                             <div className="mb-4 font-bold text-lg border-b pb-2">Project Timeline & Subtasks</div>
                             <div className="space-y-4">
-                                {selectedProject.subtasks.map((task, index) => (
+                                {selectedProject.subtasks.map((task) => (
                                     <div key={task.id} className="relative pl-8 pb-8 last:pb-0 border-l-2 border-dashed border-gray-200 dark:border-gray-700">
                                         <div className={`absolute -left-[9px] top-0 w-4 h-4 rounded-full border-2 border-white dark:border-gray-800 ${task.status === 'Completed' ? 'bg-green-500' :
                                             task.status === 'InProgress' ? 'bg-blue-500' :

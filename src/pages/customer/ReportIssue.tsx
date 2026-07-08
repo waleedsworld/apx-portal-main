@@ -30,6 +30,9 @@ export default function ReportIssue() {
         if (job && messages.length === 0) {
             simulateAiResponse(`Hi, I'm your Apex Support Assistant. I see you have an active job at ${job.propertyAddress}. How can I help you today?`);
         }
+        // Fires once when the job loads to seed the greeting; re-running on
+        // message changes would re-trigger the intro, so deps stay intentional.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [job]);
 
     // Auto-scroll to bottom

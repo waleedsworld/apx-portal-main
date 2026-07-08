@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, User, Home, Phone, Mail, FileText } from 'lucide-react';
+import { X, User, Home, Phone, Mail } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { addLead } from '@/data/mockData';
 

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { User } from '@/types';
-import { getUserByEmail, users } from '@/data/mockData';
+import { getUserByEmail } from '@/data/mockData';
 
 interface AuthContextType {
     currentUser: User | null;

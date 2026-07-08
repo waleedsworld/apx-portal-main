@@ -1,6 +1,6 @@
-import { Outlet, useParams } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import PortalLayout from '@/components/PortalLayout';
-import { MapPin, Package, AlertTriangle, FileText, CheckCircle, Layers } from 'lucide-react';
+import { MapPin, AlertTriangle, FileText, CheckCircle, Layers } from 'lucide-react';
 
 export default function CustomerPortalLayout() {
     // In a real app, this would come from the active job context or auth

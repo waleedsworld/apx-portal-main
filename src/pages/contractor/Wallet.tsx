@@ -1,5 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import PortalLayout from '@/components/PortalLayout';
 import Card from '@/components/ui/Card';
@@ -18,7 +17,6 @@ import { contractorPayouts } from '@/data/mockData';
 import { formatCurrency, formatDate } from '@/lib/utils';
 
 export default function Wallet() {
-    const navigate = useNavigate();
     const { currentUser } = useAuth();
 
     const navItems = [

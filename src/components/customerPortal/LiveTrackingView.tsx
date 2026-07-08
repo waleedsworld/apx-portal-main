@@ -75,7 +75,7 @@ export default function LiveTrackingView({ job }: LiveTrackingViewProps) {
                     {/* Timeline Horizontal Flow Line */}
                     <div className="absolute left-[39px] top-12 bottom-12 w-0.5 bg-gradient-to-b from-emerald-500 via-emerald-500/50 to-slate-800" />
 
-                    {job.progressPhases.map((phase, index) => {
+                    {job.progressPhases.map((phase) => {
                         const isCompleted = phase.status === 'completed';
                         const isActive = phase.status === 'active';
                         const isPending = phase.status === 'pending';

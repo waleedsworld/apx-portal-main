@@ -1,6 +1,4 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
 import PortalLayout from '@/components/PortalLayout';
 import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
@@ -22,8 +20,6 @@ import { contractorPayouts, materialOrders } from '@/data/mockData';
 import { formatCurrency, formatDate, toCsv, downloadCsv } from '@/lib/utils';
 
 export default function Ledger() {
-    const navigate = useNavigate();
-    const { currentUser } = useAuth();
 
     const navItems = [
         { label: 'Dashboard', path: '/admin/dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },

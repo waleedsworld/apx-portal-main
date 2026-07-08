@@ -36,7 +36,7 @@ import {
     investors,
     leads as initialLeads
 } from '@/data/mockData';
-import { Job, JobStatus } from '@/types';
+import { Job } from '@/types';
 import AddLeadModal from '@/components/leads/AddLeadModal';
 
 // Helper to format currency

@@ -1,13 +1,10 @@
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
 import LayoutShell from '@/components/customerPortal/LayoutShell';
 import CustomerLogin from './CustomerLogin';
 import { mockCustomerJob } from '@/data/customerPortalMockData';
 import '@/styles/customerPortal.css';
 
 export default function CustomerJobView() {
-    const { jobId } = useParams<{ jobId: string }>();
-    const navigate = useNavigate();
     const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     // In a real app, you'd fetch the job data based on jobId

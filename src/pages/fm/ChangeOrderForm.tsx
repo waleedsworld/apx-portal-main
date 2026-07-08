@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAuth } from '@/context/AuthContext';
 import PortalLayout from '@/components/PortalLayout';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
@@ -20,7 +19,6 @@ import { formatCurrency } from '@/lib/utils';
 export default function ChangeOrderForm() {
     const { jobId } = useParams();
     const navigate = useNavigate();
-    const { currentUser } = useAuth();
 
     const [reason, setReason] = useState('');
     const [lineItems, setLineItems] = useState<Array<{

@@ -20,7 +20,6 @@ import {
     CheckCircle
 } from 'lucide-react';
 import { getJobById, updateJobField, createEstimate } from '@/data/mockData';
-import { formatCurrency } from '@/lib/utils';
 import { Material } from '@/types';
 import AIGeneratedMaterials from './AIGeneratedMaterials';
 
@@ -72,7 +71,7 @@ export default function FMJobVisit() {
 
     const calculateProgress = () => {
         let completed = 0;
-        let total = 8; // Total steps
+        const total = 8; // Total steps
 
         if (beforePhotosUploaded) completed++;
         if (measurements.verified) completed++;

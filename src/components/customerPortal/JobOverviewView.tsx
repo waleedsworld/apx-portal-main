@@ -50,7 +50,7 @@ export default function JobOverviewView({ job }: JobOverviewViewProps) {
                     <div className="space-y-6 relative">
                         <div className="absolute left-[7px] top-2 bottom-2 w-px bg-white/10" />
 
-                        {job.timelineSteps.map((step, index) => {
+                        {job.timelineSteps.map((step) => {
                             const isCompleted = step.status === 'completed';
                             const isActive = step.status === 'active';
                             return (

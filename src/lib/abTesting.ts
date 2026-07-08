@@ -176,7 +176,6 @@ export function clearAssignment(key: string): void {
 /** Default event sink: logs in dev, no-op in production. */
 export const consoleSink: ABEventSink = (event) => {
     if (import.meta.env?.DEV) {
-        // eslint-disable-next-line no-console
         console.info(
             `[ab] ${event.type} · ${event.experiment}=${event.variant}`,
             event.metadata ?? {},
