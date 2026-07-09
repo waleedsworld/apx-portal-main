@@ -11,6 +11,8 @@
 [![React Router](https://img.shields.io/badge/Router-6-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](#license)
 
+**Live demo:** deploying soon
+
 <img src="assets/demo.gif" alt="Apex Operations Portal walkthrough" width="90%" />
 
 <sub>Contractors, field managers, admins, investors, and homeowners — five purpose-built portals, one codebase, zero backend required.</sub>
