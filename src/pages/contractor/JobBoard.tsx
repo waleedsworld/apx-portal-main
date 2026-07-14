@@ -17,7 +17,6 @@ import {
     DollarSign,
     Package
 } from 'lucide-react';
-import SupportFloatingButton from '@/components/contractor/SupportFloatingButton';
 import { jobs, assignContractorToJob } from '@/data/mockData';
 import { formatCurrency } from '@/lib/utils';
 

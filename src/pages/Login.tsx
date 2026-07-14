@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Card from '@/components/ui/Card';
 import { Home } from 'lucide-react';
+import loginBg from '@/assets/login-bg.png';
 
 export default function Login() {
     const navigate = useNavigate();
@@ -53,7 +54,7 @@ export default function Login() {
             <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
-                    backgroundImage: `url('/src/assets/login-bg.png')`,
+                    backgroundImage: `url('${loginBg}')`,
                 }}
             />
 

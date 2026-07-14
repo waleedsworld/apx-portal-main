@@ -259,7 +259,24 @@ export default function PortalLayout({ children, title, navItems }: PortalLayout
                                 )}
                             </div>
 
-                            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+                            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-800 space-y-3">
+                                {/* Quick actions — reachable on mobile where the sidebar is hidden */}
+                                <div className="grid grid-cols-2 gap-3">
+                                    <button
+                                        onClick={toggleTheme}
+                                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-medium smooth-transition"
+                                    >
+                                        {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+                                        {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+                                    </button>
+                                    <button
+                                        onClick={handleLogout}
+                                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-500/10 hover:bg-red-100 dark:hover:bg-red-500/20 text-red-600 dark:text-red-300 text-sm font-medium smooth-transition"
+                                    >
+                                        <LogOut className="w-4 h-4" />
+                                        Logout
+                                    </button>
+                                </div>
                                 <Button className="w-full" onClick={() => setShowSettings(false)}>
                                     Done
                                 </Button>
